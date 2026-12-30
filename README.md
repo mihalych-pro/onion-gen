@@ -11,8 +11,29 @@ machines.
 
 ## Install
 
-The quickest way is a released binary. These links always point at the latest
-release:
+### Homebrew (macOS and Linux)
+
+Install from the [mihalych-pro tap](https://github.com/mihalych-pro/homebrew-tap).
+
+```bash
+brew install mihalych-pro/tap/onion-gen
+onion-gen --version
+```
+
+### Scoop (Windows)
+
+In PowerShell, add the [mihalych-pro bucket](https://github.com/mihalych-pro/scoop)
+once, then install `onion-gen`.
+
+```powershell
+scoop bucket add mihalych-pro https://github.com/mihalych-pro/scoop
+scoop install mihalych-pro/onion-gen
+onion-gen --version
+```
+
+### Direct download
+
+Choose the binary for your platform from the latest release.
 
 | Platform | |
 |---|---|
@@ -39,12 +60,6 @@ Every release also carries [SHA256SUMS](https://github.com/mihalych-pro/onion-ge
 once. Use it when you took all six; for one file the `.sha256` beside it is
 easier, because checking one name against the full list needs
 `--ignore-missing`, which macOS does not have.
-
-### Homebrew, on macOS and Linux
-
-```bash
-brew install mihalych-pro/tap/onion-gen
-```
 
 ### A container
 

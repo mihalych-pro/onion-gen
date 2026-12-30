@@ -10,8 +10,29 @@
 
 ## Установка
 
-Быстрее всего — готовый бинарник из релиза. Эти ссылки всегда ведут на
-последний:
+### Homebrew (macOS и Linux)
+
+Установите `onion-gen` из [репозитория mihalych-pro](https://github.com/mihalych-pro/homebrew-tap).
+
+```bash
+brew install mihalych-pro/tap/onion-gen
+onion-gen --version
+```
+
+### Scoop (Windows)
+
+В PowerShell добавьте [репозиторий mihalych-pro](https://github.com/mihalych-pro/scoop)
+и установите `onion-gen`. Добавить репозиторий достаточно один раз.
+
+```powershell
+scoop bucket add mihalych-pro https://github.com/mihalych-pro/scoop
+scoop install mihalych-pro/onion-gen
+onion-gen --version
+```
+
+### Прямая загрузка
+
+Скачайте бинарник для своей платформы из последнего релиза.
 
 | Платформа | |
 |---|---|
@@ -39,12 +60,6 @@ chmod +x onion-gen-linux-amd64 && ./onion-gen-linux-amd64 --version
 со всеми шестью сразу. Он удобен, когда вы взяли все шесть; для одного файла
 проще `.sha256` рядом с ним, потому что сверка одного имени с полным списком
 требует `--ignore-missing`, которого на macOS нет.
-
-### Homebrew, на macOS и Linux
-
-```bash
-brew install mihalych-pro/tap/onion-gen
-```
 
 ### Контейнер
 
