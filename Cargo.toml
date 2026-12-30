@@ -1,6 +1,6 @@
 [package]
 name = "onion-gen"
-version = "1.0.2"
+version = "1.0.3"
 edition = "2021"
 rust-version = "1.99"
 description = "A vanity address generator for Tor Onion Service v3"
@@ -30,7 +30,6 @@ sqlx = { version = "0.9", default-features = false, features = [
 # The only way to put 64 bytes of key into a text column. The same encoding an
 # SSH key uses, and `base64 -d` turns a row back into the file tor reads.
 base64 = "0.23"
-fiat-crypto = "0.3"
 # Substring search over the encoded candidate. Walking offsets over packed bits
 # measured 2.8x more expensive (docs/implementation/matching-forms.md, 8).
 memchr = "2"
@@ -47,7 +46,7 @@ cudarc = { version = "0.19", default-features = false, features = [
 # The portable device path: one WGSL kernel reaching Vulkan, Metal and DX12.
 # Where the vendor path also works it is the faster of the two, and it is the
 # only one on AMD, Intel and every Mac.
-wgpu = { version = "30", default-features = false, features = [
+wgpu = { version = "31", default-features = false, features = [
     "wgsl",
     "vulkan",
     "metal",
@@ -78,8 +77,8 @@ rand = "0.10"
 # Rust has no signal API in std; run-control needs a clean SIGINT/SIGTERM stop.
 signal-hook = "0.4"
 # Flags, environment and a YAML file are the three configuration sources (D8).
-clap = { version = "4.6.7", features = ["derive"] }
-serde = { version = "1.0.229", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
 # The maintained continuation of the archived serde_yaml.
 serde_yaml_ng = "0.10.0"
 # The sixth matching form. Unicode is off deliberately rather than to save
@@ -118,13 +117,13 @@ http-body-util = "0.1"
 # `prometheus` crate that ranks higher in a search belongs to TiKV. Sixteen
 # crates, and it does not escape label values — measured, not assumed — so
 # anything that reaches a label is made safe before it gets there.
-prometheus-client = "0.25"
+prometheus-client = "0.26"
 
 # An outside opinion on a found key: the onion-service types the Arti project
 # uses in the Tor client it ships. Our own arithmetic checking itself proves
 # only that it is self-consistent. No network code is reached - an address is
 # parsed and rendered, nothing is contacted.
-tor-hscrypto = "0.47"
+tor-hscrypto = "0.49"
 safelog = "0.10"
 
 # Machine-readable output, so that a wrapper reads a parser's answer instead of
@@ -133,11 +132,12 @@ safelog = "0.10"
 serde_json = "1"
 
 [dev-dependencies]
+fiat-crypto = "0.3"
 serde_json = "1"
 # The shader is compiled on the machine that runs it, so a typo in it would
 # otherwise reach a user. This parses and validates it during the test run, on
 # any machine, with or without a device.
-naga = { version = "30", features = ["wgsl-in"] }
+naga = { version = "31", features = ["wgsl-in"] }
 hex = "0.4"
 
 [profile.release]

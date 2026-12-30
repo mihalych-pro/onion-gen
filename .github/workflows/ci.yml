@@ -178,7 +178,7 @@ jobs:
       # Prebuilt: `cargo install` compiles it from source, once per job.
       - uses: taiki-e/install-action@v2
         with:
-          tool: cargo-zigbuild@0.23.4
+          tool: cargo-zigbuild@0.25.1
 
       # Named for the platform they run on, not the triple that produced them.
       # `.2.28` is the oldest glibc they will run against: RHEL 8 and its
@@ -247,7 +247,7 @@ jobs:
       # Prebuilt: `cargo install` compiles it from source, once per job.
       - uses: taiki-e/install-action@v2
         with:
-          tool: cargo-zigbuild@0.23.4
+          tool: cargo-zigbuild@0.25.1
 
       - name: Build
         env:

@@ -1993,7 +1993,11 @@ impl FilterSet {
     /// matches nothing at all.
     pub fn expected_candidates(&self) -> Option<f64> {
         let p = self.probability();
-        (p > 0.0).then(|| 1.0 / p)
+        if p > 0.0 {
+            Some(1.0 / p)
+        } else {
+            None
+        }
     }
 
     /// The shortest filter in the set, which bounds how selective any prefilter

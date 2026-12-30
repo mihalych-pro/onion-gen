@@ -6,21 +6,9 @@
 //! A unit test with a stand-in lookup proves the wiring; only a real process
 //! with a real environment proves the variable.
 
-use std::process::Command;
+mod common;
 
-fn binary() -> std::path::PathBuf {
-    let mut path = std::env::current_exe().expect("a path to this test");
-    path.pop();
-    if path.ends_with("deps") {
-        path.pop();
-    }
-    path.push(if cfg!(windows) {
-        "onion-gen.exe"
-    } else {
-        "onion-gen"
-    });
-    path
-}
+use std::process::Command;
 
 const SEED: &str = "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd";
 
@@ -28,7 +16,7 @@ const SEED: &str = "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd
 fn addresses(name: &str, env: &[(&str, &str)], args: &[&str]) -> Vec<String> {
     let dir = std::env::temp_dir().join(format!("onion-gen-env-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
-    let mut command = Command::new(binary());
+    let mut command = Command::new(common::binary());
     command.args([
         "--compute",
         "cpu",
@@ -126,7 +114,7 @@ fn a_malformed_seed_is_refused() {
         ),
         ("flag", vec![], vec!["--seed", "abcd"]),
     ] {
-        let mut command = Command::new(binary());
+        let mut command = Command::new(common::binary());
         command.args([
             "--compute",
             "cpu",

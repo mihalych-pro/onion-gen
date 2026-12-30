@@ -175,6 +175,7 @@ impl Engine {
             label: Some("onion-gen"),
             required_features: wgpu::Features::SHADER_INT64,
             required_limits: limits.clone(),
+            default_queue: Default::default(),
             experimental_features: wgpu::ExperimentalFeatures::disabled(),
             memory_hints: wgpu::MemoryHints::Performance,
             trace: wgpu::Trace::Off,

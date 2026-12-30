@@ -966,7 +966,11 @@ fn spawn_reporter(
             let odds_and_half = chance.map(|chance| {
                 (
                     1.0 - (-((total + carried) as f64) * chance).exp(),
-                    (rate > 0.0).then(|| std::f64::consts::LN_2 / (chance * rate)),
+                    if rate > 0.0 {
+                        Some(std::f64::consts::LN_2 / (chance * rate))
+                    } else {
+                        None
+                    },
                 )
             });
             if json {

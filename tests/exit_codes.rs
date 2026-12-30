@@ -11,22 +11,10 @@
 //! torn down with no key found anywhere. Nothing reports an error; the job
 //! simply "completed", and nobody goes looking.
 
+mod common;
+
 use std::path::PathBuf;
 use std::process::{Command, Stdio};
-
-fn binary() -> PathBuf {
-    let mut path = std::env::current_exe().expect("a path to this test");
-    path.pop();
-    if path.ends_with("deps") {
-        path.pop();
-    }
-    path.push(if cfg!(windows) {
-        "onion-gen.exe"
-    } else {
-        "onion-gen"
-    });
-    path
-}
 
 fn out_dir(name: &str) -> PathBuf {
     let dir = std::env::temp_dir().join(format!(
@@ -41,7 +29,7 @@ fn out_dir(name: &str) -> PathBuf {
 /// Runs the binary and returns its exit code, interrupting it after `stop_after`
 /// when one is given.
 fn code(args: &[&str], stop_after: Option<std::time::Duration>) -> i32 {
-    let child = Command::new(binary())
+    let child = Command::new(common::binary())
         .args(args)
         .stdout(Stdio::null())
         .stderr(Stdio::null())

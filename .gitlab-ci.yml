@@ -29,7 +29,7 @@ default:
   # Pinned, not `latest`: zig and cargo-zigbuild come with this image, and the
   # pair has broken half the targets before. Its Rust is older than the manifest
   # asks for, so every job switches to stable first.
-  image: ghcr.io/rust-cross/cargo-zigbuild:0.23.4
+  image: ghcr.io/rust-cross/cargo-zigbuild:0.25.1
   before_script:
     - rustup toolchain install stable --profile minimal --component clippy,rustfmt
     - rustup default stable

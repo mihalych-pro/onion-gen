@@ -4,6 +4,9 @@
 //! part that can lose a key: a threshold decides what reaches the disk, and a
 //! key not written is gone — the same address will not turn up a second time.
 
+#[cfg(unix)]
+mod common;
+
 use onion_gen::filter::FilterSet;
 use onion_gen::run::{self, RunOptions};
 use onion_gen::score;
@@ -135,7 +138,7 @@ fn the_run_names_its_best_find() {
 fn a_run_without_finds_has_no_best() {
     let out = temp("empty");
     let _ = fs::remove_dir_all(&out);
-    let child = Command::new(binary())
+    let child = Command::new(common::binary())
         .args([
             "--json",
             "--compute",
@@ -183,19 +186,4 @@ unsafe fn libc_kill(pid: i32) {
         fn kill(pid: i32, sig: i32) -> i32;
     }
     unsafe { kill(pid, 15) };
-}
-
-#[cfg(unix)]
-fn binary() -> PathBuf {
-    let mut path = std::env::current_exe().expect("a path to this test");
-    path.pop();
-    if path.ends_with("deps") {
-        path.pop();
-    }
-    path.push(if cfg!(windows) {
-        "onion-gen.exe"
-    } else {
-        "onion-gen"
-    });
-    path
 }

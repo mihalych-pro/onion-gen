@@ -4,28 +4,15 @@
 //! with a regular expression. That only holds if the stream has no prose left
 //! in it, and a diagnostic added later is exactly how it would come back.
 
-use std::process::Command;
+mod common;
 
-fn binary() -> std::path::PathBuf {
-    // The test binary lives next to the one under test.
-    let mut path = std::env::current_exe().expect("a path to this test");
-    path.pop();
-    if path.ends_with("deps") {
-        path.pop();
-    }
-    path.push(if cfg!(windows) {
-        "onion-gen.exe"
-    } else {
-        "onion-gen"
-    });
-    path
-}
+use std::process::Command;
 
 #[test]
 fn every_line_of_a_run_is_json() {
     let out = std::env::temp_dir().join(format!("onion-gen-json-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&out);
-    let run = Command::new(binary())
+    let run = Command::new(common::binary())
         .args([
             "--json",
             "--compute",
@@ -78,7 +65,7 @@ fn every_line_of_a_run_is_json() {
 fn the_start_event_carries_what_the_prose_did() {
     let out = std::env::temp_dir().join(format!("onion-gen-json2-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&out);
-    let run = Command::new(binary())
+    let run = Command::new(common::binary())
         .args([
             "--json",
             "--compute",
@@ -139,7 +126,7 @@ fn the_first_statistics_line_covers_a_full_interval() {
     let _ = std::fs::remove_dir_all(&out);
     // Stopped by the clock rather than by a hit: a filter long enough to
     // outlast two intervals is also long enough to outlast the afternoon.
-    let mut child = Command::new(binary())
+    let mut child = Command::new(common::binary())
         .args([
             "--json",
             "--compute",
@@ -210,7 +197,7 @@ fn a_named_seed_makes_the_run_repeatable() {
     let seed = "0011223344556677889900aabbccddeeff0011223344556677889900aabbccdd";
     let addresses = |dir: &std::path::Path, from_block: &str| {
         let _ = std::fs::remove_dir_all(dir);
-        let run = Command::new(binary())
+        let run = Command::new(common::binary())
             .args([
                 "--compute",
                 "cpu",
@@ -257,7 +244,7 @@ fn a_named_seed_makes_the_run_repeatable() {
 /// naming: against a fresh random seed a block number means nothing.
 #[test]
 fn a_starting_block_without_a_seed_is_refused() {
-    let run = Command::new(binary())
+    let run = Command::new(common::binary())
         .args([
             "--compute",
             "cpu",
